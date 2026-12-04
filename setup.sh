@@ -39,6 +39,7 @@ main() {
   curl -fsSL "$AGENTS_MD_URL" -o "$CLAUDE_DIR/CLAUDE.md"
   cat "$REPO/CLAUDE.cloud.md" >> "$CLAUDE_DIR/CLAUDE.md"
   cp "$REPO/settings.json" "$CLAUDE_DIR/settings.json"
+  touch "$CLAUDE_DIR/.i-have-adhd-always"
 
   local failed=()
   while read -r repo; do
