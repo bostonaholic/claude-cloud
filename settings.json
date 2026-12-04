@@ -79,7 +79,6 @@
     "bostonaholic@claude-mods": true,
     "bostonaholic@skills": true,
     "cloudflare@cloudflare": true,
-    "dev@dev": true,
     "egm@egm": true,
     "i-have-adhd@i-have-adhd": true,
     "playwright@claude-plugins-official": true,
@@ -105,12 +104,6 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/skills"
-      }
-    },
-    "dev": {
-      "source": {
-        "source": "github",
-        "repo": "bostonaholic/dev"
       }
     },
     "egm": {
