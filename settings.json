@@ -1,0 +1,141 @@
+{
+  "env": {
+    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+    "MAX_THINKING_TOKENS": "31999"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(claude plugin *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(git diff *)",
+      "Bash(git fetch *)",
+      "Bash(git log *)",
+      "Bash(git rev-parse *)",
+      "Bash(git show *)",
+      "Bash(git status *)",
+      "Bash(git worktree list *)",
+      "Bash(jq *)",
+      "Bash(rg *)",
+      "Bash(shellcheck *)"
+    ],
+    "deny": [
+      "Bash(git -c commit.gpgsign=false *)",
+      "Bash(git commit *--no-gpg-sign*)",
+      "Bash(git merge --no-ff *)",
+      "Bash(git push * --force *)",
+      "Bash(git push * --force)",
+      "Bash(git push * -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push --force *)",
+      "Bash(git push --force)",
+      "Bash(git push -f *)",
+      "Bash(git push -f)",
+      "Bash(git stash pop *)",
+      "Bash(git stash pop)",
+      "Bash(git stash)",
+      "Bash(git tag -a *)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "opus": {
+      "effortLevel": "medium"
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/claude-cloud/bin/claude-guard-pr-base"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/claude-cloud/bin/claude-guard-acceptance"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "bostonaholic@claude-mods": true,
+    "bostonaholic@skills": true,
+    "cloudflare@cloudflare": true,
+    "dev@dev": true,
+    "egm@egm": true,
+    "i-have-adhd@i-have-adhd": true,
+    "playwright@claude-plugins-official": true,
+    "team@team-dev": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "vercel@claude-plugins-official": true,
+    "stripe@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-mods": {
+      "source": {
+        "source": "github",
+        "repo": "bostonaholic/claude-mods"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
+      }
+    },
+    "dev": {
+      "source": {
+        "source": "github",
+        "repo": "bostonaholic/dev"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "skills": {
+      "source": {
+        "source": "github",
+        "repo": "bostonaholic/skills"
+      }
+    },
+    "team-dev": {
+      "source": {
+        "source": "github",
+        "repo": "bostonaholic/team"
+      }
+    }
+  }
+}
