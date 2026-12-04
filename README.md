@@ -6,24 +6,24 @@ there. `setup.sh` fills it:
 
 | What | From |
 |---|---|
-| `~/.claude/CLAUDE.md` | `agents/AGENTS.md` in [bostonaholic/dotfiles](https://github.com/bostonaholic/dotfiles) |
+| `~/.claude/CLAUDE.md` | `agents/AGENTS.md` in [bostonaholic/dotfiles](https://github.com/bostonaholic/dotfiles), then `CLAUDE.cloud.md` |
 | `~/.claude/settings.json` | `settings.json` |
 | Plugins | `enabledPlugins` and `extraKnownMarketplaces` in `settings.json` |
 | Third-party skills | `SKILLS` in `setup.sh` |
 | Personal skills | `skills/` |
 | PreToolUse guard hooks | `bin/` |
-| SSH commit signing | `GIT_SIGNING_KEY_B64` env var, verified against `allowed_signers` |
 
 ## Use
 
-In the cloud environment's settings:
+Set this as the cloud environment's setup script:
 
-1. Env vars: `GIT_SIGNING_KEY_B64`, `GIT_USER_NAME`, `GIT_USER_EMAIL`.
-2. Setup script:
+```bash
+curl -fsSL https://raw.githubusercontent.com/bostonaholic/claude-cloud/main/setup.sh | bash
+```
 
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/bostonaholic/claude-cloud/main/setup.sh | bash
-   ```
+Setup scripts cannot read the environment's variables, so the script takes
+none. Commits are signed by the cloud's built-in signer, which GitHub shows
+as Verified.
 
 The environment caches its setup. After changing this repo, edit the setup
 script in the environment (a comment is enough) to rebuild.
@@ -34,8 +34,5 @@ Run with a throwaway home so nothing touches your real config:
 
 ```bash
 T=$(mktemp -d)
-env -u XDG_CONFIG_HOME HOME="$T" GIT_CONFIG_GLOBAL="$T/.gitconfig" \
-  GIT_SIGNING_KEY_B64="$(base64 < ~/.ssh/claude-cloud-signing)" \
-  GIT_USER_NAME=test GIT_USER_EMAIL=test@example.invalid \
-  bash setup.sh
+env -u XDG_CONFIG_HOME HOME="$T" GIT_CONFIG_GLOBAL="$T/.gitconfig" bash setup.sh
 ```
